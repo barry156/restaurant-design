@@ -1,0 +1,67 @@
+<div class="locations-page">
+  <header class="header">
+    <div class="header-container">
+      <a routerLink="/" class="logo">Restaurant</a>
+      <nav>
+        <a routerLink="/">Home</a>
+        <a routerLink="/about">Über uns</a>
+        <a routerLink="/locations" class="active">Standorte</a>
+        <a routerLink="/menu">Speisekarte</a>
+        @if (supabase.currentUser()) {
+          <button class="btn-auth" (click)="handleSignOut()">Abmelden</button>
+        } @else {
+          <a routerLink="/login" class="btn-auth">Anmelden</a>
+        }
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Unsere Standorte</h1>
+        <p>Besuchen Sie uns in einer unserer Filialen</p>
+      </div>
+    </section>
+
+    <section class="locations-section">
+      <div class="container">
+        <div class="locations-grid">
+          @for (location of locations; track location.id) {
+            <article class="location-card">
+              <div class="location-image">
+                <img [src]="location.image" [alt]="location.name">
+                <div class="location-badge">{{ location.city }}</div>
+              </div>
+              <div class="location-content">
+                <h3>{{ location.name }}</h3>
+                <div class="location-info">
+                  <p class="address">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                      <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    {{ location.address }}
+                  </p>
+                  <p class="phone">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                    </svg>
+                    {{ location.phone }}
+                  </p>
+                </div>
+                <button class="btn-details">Mehr erfahren →</button>
+              </div>
+            </article>
+          }
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2025 Restaurant. Alle Rechte vorbehalten.</p>
+    </div>
+  </footer>
+</div>

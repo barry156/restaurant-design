@@ -1,0 +1,102 @@
+<div class="home-page">
+  <header class="header">
+    <div class="header-container">
+      <h1 class="logo">Restaurant</h1>
+      <nav>
+        <a routerLink="/">Home</a>
+        <a routerLink="/about">Über uns</a>
+        <a routerLink="/locations">Standorte</a>
+        <a routerLink="/menu">Speisekarte</a>
+        @if (supabase.currentUser()) {
+          <button class="btn-auth" (click)="handleSignOut()">Abmelden</button>
+        } @else {
+          <a routerLink="/login" class="btn-auth">Anmelden</a>
+        }
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <h1 class="hero-title">Kulinarische Exzellenz erleben</h1>
+        <p class="hero-subtitle">
+          Entdecken Sie unsere drei Standorte in Saarbrücken, Trier und Kaiserslautern
+        </p>
+        <div class="hero-actions">
+          <a routerLink="/menu" class="btn btn-primary">Speisekarte entdecken</a>
+          <a routerLink="/reservation" class="btn btn-secondary">Tisch reservieren</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="locations-preview">
+      <div class="container">
+        <h2>Unsere Standorte</h2>
+        <div class="locations-grid">
+          <div class="location-card">
+            <div class="location-image">
+              <img src="https://images.pexels.com/photos/941861/pexels-photo-941861.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Restaurant Saarbrücken">
+              <div class="location-badge">Saarbrücken</div>
+            </div>
+            <div class="location-info">
+              <h3>Restaurant Saarbrücken</h3>
+              <p>📍 Mainzer Str. 123, 66121 Saarbrücken</p>
+              <p>📞 +49 681 123456</p>
+              <a routerLink="/locations" class="btn-link">Mehr erfahren →</a>
+            </div>
+          </div>
+          <div class="location-card">
+            <div class="location-image">
+              <img src="https://images.pexels.com/photos/2788792/pexels-photo-2788792.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Restaurant Trier">
+              <div class="location-badge">Trier</div>
+            </div>
+            <div class="location-info">
+              <h3>Restaurant Trier</h3>
+              <p>📍 Domfreihof 1, 54290 Trier</p>
+              <p>📞 +49 651 987654</p>
+              <a routerLink="/locations" class="btn-link">Mehr erfahren →</a>
+            </div>
+          </div>
+          <div class="location-card">
+            <div class="location-image">
+              <img src="https://images.pexels.com/photos/2788796/pexels-photo-2788796.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Restaurant Kaiserslautern">
+              <div class="location-badge">Kaiserslautern</div>
+            </div>
+            <div class="location-info">
+              <h3>Restaurant Kaiserslautern</h3>
+              <p>📍 Stiftsplatz 5, 67655 Kaiserslautern</p>
+              <p>📞 +49 631 456789</p>
+              <a routerLink="/locations" class="btn-link">Mehr erfahren →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="container">
+        <div class="features-grid">
+          <div class="feature">
+            <h3>🌟 Premium Zutaten</h3>
+            <p>Nur die besten Zutaten von lokalen Produzenten</p>
+          </div>
+          <div class="feature">
+            <h3>❤️ Mit Leidenschaft</h3>
+            <p>Jedes Gericht wird mit Hingabe zubereitet</p>
+          </div>
+          <div class="feature">
+            <h3>⚡ Schneller Service</h3>
+            <p>Zügige Zubereitung ohne Qualitätsverlust</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2025 Restaurant. Alle Rechte vorbehalten.</p>
+    </div>
+  </footer>
+</div>
