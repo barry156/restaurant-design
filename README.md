@@ -2,7 +2,7 @@
 
 Website für ein (fiktives) Restaurant mit drei Standorten: Speisekarte mit Filtern, Standortseiten und eine Tischreservierung mit echten Geschäftsregeln.
 
-**Live-Demo:** https://tavola-restaurant.vercel.app
+**Live-Demo:** https://tavola-restaurant-psi.vercel.app
 
 ![Startseite](docs/startseite.jpg)
 
