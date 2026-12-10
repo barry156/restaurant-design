@@ -1,94 +1,69 @@
-# Restaurant — Angular 20 Starter
+# Tavola – Restaurant-Website mit Online-Reservierung
 
-Small Angular 20 app (TypeScript) with RxJS and Supabase.
+Website für ein (fiktives) Restaurant mit drei Standorten: Speisekarte mit Filtern, Standortseiten und eine Tischreservierung mit echten Geschäftsregeln.
 
-## Prerequisites
-- Node.js ≥ 20.19 (required by Angular CLI 20)
-- npm (bundled with Node)
-- Optional: nvm-windows to manage Node versions
+**Live-Demo:** https://tavola-restaurant.vercel.app
 
-Check:
-```powershell
-node -v
-```
+![Startseite](docs/startseite.jpg)
 
-## Quick start (Windows)
-```powershell
-cd c:\site\restaurant
-npm ci
-npm start
-# or
-npx ng serve
-```
-Default URL: http://localhost:4200
+## Funktionen
 
-If localhost refuses the connection:
-```powershell
-npx ng serve --host 127.0.0.1 --port 4200
-```
+- **Speisekarte** nach Kategorie und Ernährung (vegetarisch, vegan, glutenfrei) filtern
+- **Reservierung** mit typisiertem Reactive Form
+  - Uhrzeiten werden aus den Öffnungszeiten berechnet (montags Ruhetag, am Wochenende durchgehend)
+  - keine Termine in der Vergangenheit, mind. 1 Stunde Vorlauf, höchstens 60 Tage im Voraus
+  - Kapazitätsprüfung pro Standort und Uhrzeit
+- **Meine Reservierungen**: kommende und vergangene Reservierungen, Stornierung bis 2 Stunden vorher
+- **Anmeldung** mit Supabase Auth (nur wenn ein Supabase-Projekt konfiguriert ist)
+- **Barrierefreiheit**: Skip-Link, sichtbarer Fokus, `aria-pressed` an Filtern, Fehlermeldungen mit `aria-describedby`, mobiles Menü mit `aria-expanded` und Escape
 
-## NPM scripts
-From package.json:
-- npm start — run dev server (ng serve)
-- npm run build — production build (ng build)
-- npm run ng — run Angular CLI
+| Speisekarte | Reservierung |
+| --- | --- |
+| ![Speisekarte](docs/speisekarte.jpg) | ![Reservierung](docs/reservierung.jpg) |
 
-## Build
-```powershell
+## Technik
+
+- **Angular 22**: Standalone Components, Signals, zoneless Change Detection, neue Control-Flow-Syntax (`@if`, `@for`), Lazy Loading pro Route, `withComponentInputBinding` für Query-Parameter
+- **Supabase**: Postgres, Auth und Row Level Security
+- **Vitest** über `@angular/build:unit-test`
+- **GitHub Actions**: Tests und Build bei jedem Push
+
+## Sicherheit und Datenhaltung
+
+Reservierungen werden nicht direkt in die Tabelle geschrieben, sondern über die Postgres-Funktionen `create_reservation` und `cancel_reservation` ([Migration](supabase/migrations/20261210180000_reservations.sql)):
+
+- Öffnungszeiten, Vorlauf und Kapazität werden **in der Datenbank** geprüft, nicht nur im Browser
+- ein Advisory Lock pro Standort/Datum/Uhrzeit verhindert, dass zwei gleichzeitige Buchungen die letzten Plätze doppelt vergeben
+- Row Level Security: jede Person sieht nur ihre eigenen Reservierungen
+- der Supabase-Client wird erst bei Bedarf geladen, im Demo-Modus gar nicht (Initial-Bundle ca. 80 kB komprimiert)
+
+## Demo-Modus
+
+Ohne Supabase-Konfiguration läuft die App vollständig im Browser: Reservierungen landen in `localStorage`, die Geschäftsregeln sind dieselben.
+
+## Lokal starten
+
+Voraussetzung: Node.js 24
+
+```bash
+npm install
+npm start          # http://localhost:4200
+npm test           # Unit-Tests
 npm run build
 ```
-Output is written to the dist/ folder.
 
-## Environment configuration
-Store runtime config in Angular environment files (recommended):
+Mit eigenem Supabase-Projekt: Migration aus `supabase/migrations` ausführen und URL sowie Anon-Key in `src/environments/environment.ts` eintragen.
 
-```ts
-// src/environments/environment.ts
-export const environment = {
-  production: false,
-  supabaseUrl: 'YOUR_URL',
-  supabaseAnonKey: 'YOUR_ANON_KEY',
-};
+## Projektstruktur
+
+```
+src/app/
+  core/       Modelle, Daten, Geschäftsregeln, Services, Guard
+  layout/     Header und Footer
+  features/   Seiten (lazy geladen)
+supabase/migrations/   Tabellen, RLS und Funktionen
 ```
 
-```ts
-// example usage
-import { createClient } from '@supabase/supabase-js';
-import { environment } from '../environments/environment';
+---
 
-export const supabase = createClient(
-  environment.supabaseUrl,
-  environment.supabaseAnonKey
-);
-```
-
-Never commit real secrets for production. Use per-environment files or a secrets manager on the server you deploy to.
-
-## Troubleshooting
-- Angular CLI requires Node ≥ 20.19
-  ```powershell
-  nvm install 20.19.0
-  nvm use 20.19.0
-  node -v
-  ```
-- Port already in use
-  ```powershell
-  netstat -ano | findstr ":4200"
-  taskkill /PID <PID> /F
-  ```
-- localhost connection refused
-  - Try 127.0.0.1: `ng serve --host 127.0.0.1`
-  - Check hosts file has:
-    - 127.0.0.1 localhost
-    - ::1 localhost
-- Clean install
-  ```powershell
-  rd /s /q node_modules
-  del /q package-lock.json
-  npm ci
-  ```
-
-## Useful links
-- Angular docs: https://angular.io/docs
-- Angular CLI: https://angular.dev/tools/cli
-- Supabase JS: https://supabase.com/docs/reference/javascript
+Fiktives Restaurant – Portfolio-Projekt. Fotos von [Pexels](https://www.pexels.com).
